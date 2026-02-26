@@ -22,6 +22,7 @@ The official YSS download provides 52 separate MP3 files across 5 ZIP folders. T
 | FR5 | Cover Art Embedding | Embed language-specific cover art as attached picture |
 | FR6 | MP3 Tagging Mode | Optionally tag individual MP3 files with rich ID3 metadata using `mutagen` |
 | FR7 | Multi-language Support | Extensible `data/<lang>/` structure — community can add Hindi, Telugu, English, etc. |
+| FR8 | Quality Presets | Configurable output quality: `high` (64k/44kHz, ~640MB), `medium` (48k/44kHz, ~480MB), `low` (32k/22kHz, ~320MB), `tiny` (24k/22kHz, ~240MB) |
 
 ## 5. Technical Stack
 - **Language:** Python 3.9+
