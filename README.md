@@ -1,6 +1,23 @@
-# AOY Audiobook Augmentor
+<p align="center">
+  <img src="data/tamil/aoy_tamil_cover.png" alt="Autobiography of a Yogi" width="200">
+</p>
 
-Turn your free [Autobiography of a Yogi](https://yssofindia.org/product/autobiography-of-a-yogi-audiobook) MP3 downloads from YSS India into a professional audiobook with chapters, cover art, and rich metadata.
+<h1 align="center">AOY Audiobook Augmentor</h1>
+
+<p align="center">
+  <em>Turn free YSS audiobook MP3s into a professional M4B audiobook with chapters, cover art &amp; metadata</em>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
+  <a href="https://ffmpeg.org/"><img src="https://img.shields.io/badge/ffmpeg-required-orange.svg" alt="FFmpeg"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
+  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg" alt="Code of Conduct"></a>
+  <a href="https://yssofindia.org/product/autobiography-of-a-yogi-audiobook"><img src="https://img.shields.io/badge/audio-BYOM_(free_from_YSS)-yellow.svg" alt="BYOM"></a>
+</p>
+
+---
 
 ## What It Does
 
@@ -9,10 +26,13 @@ Turn your free [Autobiography of a Yogi](https://yssofindia.org/product/autobiog
   (no metadata)              (chapters + cover art + metadata)
 ```
 
-- **Chapter navigation** — jump to any of the 52 chapters
-- **Cover art** — embedded book cover
-- **Rich metadata** — album, artist, language, publisher, year
+- **Chapter navigation** — jump to any of the 52 chapters in your player
+- **Cover art** — embedded book cover image
+- **Rich metadata** — album, artist, language, publisher, year, genre
 - **Multi-language** — extensible metadata for Tamil, Hindi, Telugu, and more
+- **Two modes** — single M4B file or tagged individual MP3s
+
+> **BYOM (Bring Your Own Media):** This repo contains **zero audio files**. You download your own free copy from YSS and this tool does the rest.
 
 ## Quick Start
 
@@ -32,21 +52,58 @@ python3 scripts/augment.py --language tamil
 
 Output: `output/aoy-tamil.m4b` — ready to import into Apple Books, BookPlayer, Smart AudioBook Player, etc.
 
+See [INSTRUCTIONS.md](INSTRUCTIONS.md) for the full step-by-step guide.
+
 ## Available Languages
 
-| Language | Metadata | Cover Art | Status |
-|----------|----------|-----------|--------|
-| Tamil    | ✅       | ✅        | Ready  |
-| Hindi    | —        | —         | [Help wanted](#contributing) |
-| Telugu   | —        | —         | [Help wanted](#contributing) |
-| English  | —        | —         | [Help wanted](#contributing) |
-| Bengali  | —        | —         | [Help wanted](#contributing) |
+| Language | Metadata | Cover Art | YouTube Playlist | Status |
+|----------|:--------:|:---------:|------------------|--------|
+| Tamil    | ✅       | ✅        | [▶ Watch](https://www.youtube.com/watch?v=S6SYLchhyxY&list=PLn10v4yggZ_I9GbqgoPysF6EO5hH3y36q) | **Ready** |
+| Hindi    | —        | —         | — | [Help wanted](#-add-a-new-language) |
+| Telugu   | —        | —         | — | [Help wanted](#-add-a-new-language) |
+| English  | —        | —         | — | [Help wanted](#-add-a-new-language) |
+| Bengali  | —        | —         | — | [Help wanted](#-add-a-new-language) |
+
+> **Know another language?** [Open an issue](../../issues/new?template=new-language.md) or submit a PR! See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Usage
+
+```bash
+# Build M4B audiobook (default)
+python3 scripts/augment.py --language tamil
+
+# Tag MP3 files with metadata (keeps separate files)
+python3 scripts/augment.py --language tamil --mp3-only
+
+# Custom input/output
+python3 scripts/augment.py --language tamil --input-dir ~/Downloads/mp3s --output ~/Books/aoy.m4b
+
+# Higher bitrate
+python3 scripts/augment.py --language tamil --bitrate 128k
+```
+
+## Compatible Players
+
+| Player | Platform | Chapter Support |
+|--------|----------|:---------:|
+| [Apple Books](https://www.apple.com/apple-books/) | macOS / iOS | ✅ |
+| [BookPlayer](https://bookplayer.app/) | iOS | ✅ |
+| [Smart AudioBook Player](https://play.google.com/store/apps/details?id=ak.alizandro.smartaudiobookplayer) | Android | ✅ |
+| [Audiobookshelf](https://www.audiobookshelf.org/) | Self-hosted | ✅ |
+| [VLC](https://www.videolan.org/) | All | ✅ |
+| [Plex](https://www.plex.tv/) | All | ✅ |
+
+## Requirements
+
+- **Python 3.9+**
+- **[ffmpeg](https://ffmpeg.org/)** — for audio processing and M4B encoding
+- **[mutagen](https://mutagen.readthedocs.io/)** — optional, only for `--mp3-only` tagging mode (`pip install mutagen`)
 
 ## Contributing
 
-This is a **BYOM (Bring Your Own Media)** project. We provide the metadata and tooling; you download the audio yourself from YSS.
+We'd love your help — especially adding metadata for new languages! See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
 
-### Add a New Language
+### 🌍 Add a New Language
 
 1. Download the audiobook in your language from [YSS](https://yssofindia.org/product/autobiography-of-a-yogi-audiobook)
 2. Create `data/<language>/metadata.json` following the [Tamil example](data/tamil/metadata.json)
@@ -54,7 +111,10 @@ This is a **BYOM (Bring Your Own Media)** project. We provide the metadata and t
 4. Test locally: `python3 scripts/augment.py --language <language>`
 5. Submit a PR with your `data/<language>/` folder
 
-### metadata.json Format
+**Tip:** YSS often publishes audiobooks as YouTube playlists — great source for native-script chapter titles!
+
+<details>
+<summary><strong>metadata.json schema</strong></summary>
 
 ```json
 {
@@ -69,34 +129,33 @@ This is a **BYOM (Bring Your Own Media)** project. We provide the metadata and t
 }
 ```
 
-## Usage
+</details>
 
-```bash
-# Build M4B audiobook (default)
-python3 scripts/augment.py --language tamil
+## Resources
 
-# Tag MP3 files with metadata (keeps separate files)
-python3 scripts/augment.py --language tamil --mp3-only
-
-# Custom input/output
-python3 scripts/augment.py --language tamil --input-dir ~/Downloads/mp3s --output ~/Books/aoy.m4b
-```
-
-See [INSTRUCTIONS.md](INSTRUCTIONS.md) for the full step-by-step guide.
-
-## Requirements
-
-- Python 3.9+
-- [ffmpeg](https://ffmpeg.org/) (for M4B building)
-- [mutagen](https://mutagen.readthedocs.io/) (optional, for MP3 tagging mode: `pip install mutagen`)
+| Resource | Link |
+|----------|------|
+| 📖 Book (free PDF) | [yssofindia.org](https://yssofindia.org/) |
+| 🎧 Audiobook (free MP3s) | [YSS Store](https://yssofindia.org/product/autobiography-of-a-yogi-audiobook) |
+| ▶️ Tamil YouTube Playlist | [YouTube](https://www.youtube.com/watch?v=S6SYLchhyxY&list=PLn10v4yggZ_I9GbqgoPysF6EO5hH3y36q) |
+| 🏛️ YSS of India | [yssofindia.org](https://yssofindia.org/) |
+| 🙏 SRF (International) | [yogananda.org](https://yogananda.org/) |
 
 ## Legal
 
-- Audio content is © Yogoda Satsanga Society of India
+- Audio content is © [Yogoda Satsanga Society of India](https://yssofindia.org/)
 - YSS provides these audiobooks as **free downloads** at [yssofindia.org](https://yssofindia.org/product/autobiography-of-a-yogi-audiobook)
 - This project does **not** host or redistribute any audio files
 - This is a personal utility shared for educational purposes under the spirit of making spiritual literature accessible
+- See [LICENSE](LICENSE) for software license (MIT)
 
-## License
+## Star History
 
-MIT
+If this project helped you enjoy the audiobook, consider giving it a ⭐ — it helps others find it!
+
+---
+
+<p align="center">
+  <em>"The season of failure is the best time for sowing the seeds of success."</em><br>
+  — Paramahansa Yogananda
+</p>
