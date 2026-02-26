@@ -69,18 +69,28 @@ See [INSTRUCTIONS.md](INSTRUCTIONS.md) for the full step-by-step guide.
 ## Usage
 
 ```bash
-# Build M4B audiobook (default)
+# Build M4B audiobook (default: high quality)
 python3 scripts/augment.py --language tamil
+
+# Smaller file for mobile — still clear speech
+python3 scripts/augment.py --language tamil --quality low    # ~320 MB
+python3 scripts/augment.py --language tamil --quality tiny   # ~240 MB
 
 # Tag MP3 files with metadata (keeps separate files)
 python3 scripts/augment.py --language tamil --mp3-only
 
 # Custom input/output
 python3 scripts/augment.py --language tamil --input-dir ~/Downloads/mp3s --output ~/Books/aoy.m4b
-
-# Higher bitrate
-python3 scripts/augment.py --language tamil --bitrate 128k
 ```
+
+### Quality Presets
+
+| Preset | Bitrate | Sample Rate | Est. Size (23h) | Use Case |
+|--------|---------|-------------|-----------------|----------|
+| `high` | 64k AAC | 44.1 kHz | ~640 MB | Best quality, home listening |
+| `medium` | 48k AAC | 44.1 kHz | ~480 MB | Good balance |
+| `low` | 32k AAC | 22 kHz | ~320 MB | Mobile / limited storage |
+| `tiny` | 24k AAC | 22 kHz | ~240 MB | Smallest, still clear speech |
 
 ## Compatible Players
 

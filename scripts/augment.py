@@ -9,8 +9,9 @@ Merges individual MP3 chapter files into a single .m4b audiobook with:
 
 Usage:
     python scripts/augment.py --language tamil
+    python scripts/augment.py --language tamil --quality low     # ~160 MB (vs ~640 MB default)
     python scripts/augment.py --language tamil --input-dir raw_audio
-    python scripts/augment.py --language tamil --mp3-only   # tag MP3s in-place instead
+    python scripts/augment.py --language tamil --mp3-only        # tag MP3s in-place instead
 
 Requirements:
     - ffmpeg & ffprobe on PATH
@@ -33,6 +34,37 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+
+# ---------------------------------------------------------------------------
+# Quality presets — estimated sizes for ~23 hours of speech audio
+# ---------------------------------------------------------------------------
+
+QUALITY_PRESETS = {
+    "high": {
+        "bitrate": "64k",
+        "sample_rate": "44100",
+        "description": "Best quality (mono AAC 64k/44.1kHz)",
+        "est_size": "~640 MB",
+    },
+    "medium": {
+        "bitrate": "48k",
+        "sample_rate": "44100",
+        "description": "Good quality, 25% smaller (mono AAC 48k/44.1kHz)",
+        "est_size": "~480 MB",
+    },
+    "low": {
+        "bitrate": "32k",
+        "sample_rate": "22050",
+        "description": "Smaller file, still clear speech (mono AAC 32k/22kHz)",
+        "est_size": "~320 MB",
+    },
+    "tiny": {
+        "bitrate": "24k",
+        "sample_rate": "22050",
+        "description": "Smallest file, acceptable for speech (mono AAC 24k/22kHz)",
+        "est_size": "~240 MB",
+    },
+}
 
 
 def _run(cmd: list[str], **kwargs) -> subprocess.CompletedProcess:
@@ -149,7 +181,8 @@ def build_m4b(
     files: list[Path],
     language: str,
     output_path: Path,
-    bitrate: str = "64k",
+    quality: str = "high",
+    bitrate_override: str | None = None,
 ) -> None:
     """Concatenate MP3s → single AAC M4B with chapters & cover art."""
 
@@ -257,10 +290,14 @@ def build_m4b(
         else:
             ffmpeg_cmd += ["-map", "0:a"]
 
+        preset = QUALITY_PRESETS[quality]
+        actual_bitrate = bitrate_override if bitrate_override else preset["bitrate"]
+        actual_sample_rate = preset["sample_rate"]
+
         ffmpeg_cmd += [
             "-c:a", "aac",
-            "-b:a", bitrate,     # speech-optimized bitrate
-            "-ar", "44100",
+            "-b:a", actual_bitrate,
+            "-ar", actual_sample_rate,
             "-ac", "1",          # mono for speech
             "-movflags", "+faststart",
             str(output_path),
@@ -338,8 +375,12 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  # Build M4B audiobook (default)
+  # Build M4B audiobook (default: high quality, ~640 MB)
   python scripts/augment.py --language tamil
+
+  # Smaller file — great for phones with limited storage
+  python scripts/augment.py --language tamil --quality low    # ~320 MB
+  python scripts/augment.py --language tamil --quality tiny   # ~240 MB
 
   # Specify a custom input directory
   python scripts/augment.py --language tamil --input-dir /path/to/mp3s
@@ -349,6 +390,12 @@ Examples:
 
   # Custom output path
   python scripts/augment.py --language tamil --output ~/Audiobooks/aoy-tamil.m4b
+
+Quality presets (estimated for ~23 hours of speech):
+  high   — 64k AAC / 44.1kHz — ~640 MB (best quality)
+  medium — 48k AAC / 44.1kHz — ~480 MB
+  low    — 32k AAC / 22kHz   — ~320 MB (recommended for mobile)
+  tiny   — 24k AAC / 22kHz   — ~240 MB (smallest, still clear)
         """,
     )
     parser.add_argument(
@@ -372,17 +419,26 @@ Examples:
         help="Tag individual MP3 files with metadata instead of building M4B",
     )
     parser.add_argument(
+        "--quality", "-q",
+        default="high",
+        choices=list(QUALITY_PRESETS.keys()),
+        help="Quality preset: high (~640MB), medium (~480MB), low (~320MB), tiny (~240MB). Default: high",
+    )
+    parser.add_argument(
         "--bitrate", "-b",
-        default="64k",
-        help="AAC bitrate for M4B encoding (default: 64k, good for speech)",
+        default=None,
+        help="Override AAC bitrate (e.g. 48k, 32k). Overrides --quality bitrate.",
     )
 
     args = parser.parse_args()
 
     # --- Load metadata ---
+    preset = QUALITY_PRESETS[args.quality]
     print(f"═══════════════════════════════════════════════════")
     print(f"  AOY Audiobook Augmentor")
     print(f"  Language: {args.language}")
+    print(f"  Quality : {args.quality} — {preset['description']}")
+    print(f"  Est size: {preset['est_size']} for ~23h of audio")
     print(f"═══════════════════════════════════════════════════")
 
     meta = load_metadata(args.language)
@@ -413,7 +469,11 @@ Examples:
         )
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
-        build_m4b(meta, files, args.language, output_path, bitrate=args.bitrate)
+        build_m4b(
+            meta, files, args.language, output_path,
+            quality=args.quality,
+            bitrate_override=args.bitrate,
+        )
 
         print(f"\n  Import this file into Apple Books, BookPlayer, or any M4B-compatible player.")
         print(f"  Enjoy your audiobook! 🎧\n")

@@ -67,6 +67,28 @@ This will:
 - Encode as AAC with chapter markers and cover art
 - Output to `output/aoy-tamil.m4b`
 
+### Want a smaller file?
+
+The default (`high`) produces ~640 MB for 23 hours. Use `--quality` to reduce:
+
+```bash
+# Good balance (25% smaller)
+python3 scripts/augment.py --language tamil --quality medium
+
+# Great for phones (50% smaller, still clear speech)
+python3 scripts/augment.py --language tamil --quality low
+
+# Smallest possible (62% smaller)
+python3 scripts/augment.py --language tamil --quality tiny
+```
+
+| Preset | Est. Size | Quality |
+|--------|-----------|----------|
+| `high` | ~640 MB | Best |
+| `medium` | ~480 MB | Good |
+| `low` | ~320 MB | Clear speech |
+| `tiny` | ~240 MB | Acceptable |
+
 ### Option B: Tag individual MP3 files
 
 If you prefer keeping separate MP3 files with proper metadata:
@@ -83,9 +105,6 @@ python3 scripts/augment.py --language tamil --input-dir /path/to/my/mp3s
 
 # Custom output path
 python3 scripts/augment.py --language tamil --output ~/Audiobooks/aoy-tamil.m4b
-
-# Higher bitrate (default is 64k, optimized for speech)
-python3 scripts/augment.py --language tamil --bitrate 128k
 ```
 
 ## Step 5: Import into Your Player
