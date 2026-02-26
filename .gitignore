@@ -1,0 +1,37 @@
+# Raw audio files — users must download their own copies (BYOM)
+raw_audio/
+aoy-tamil-*/
+aoy-hindi-*/
+aoy-telugu-*/
+aoy-english-*/
+aoy-bengali-*/
+
+# Downloaded ZIP files
+*.zip
+
+# Build output
+output/
+*.m4b
+*.m4a
+
+# ffmpeg temp files
+*.concat.txt
+ffmetadata*.txt
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Genkit
+.genkit/
