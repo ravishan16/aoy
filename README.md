@@ -14,7 +14,7 @@
   <a href="https://ffmpeg.org/"><img src="https://img.shields.io/badge/ffmpeg-required-orange.svg" alt="FFmpeg"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
   <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg" alt="Code of Conduct"></a>
-  <a href="https://yssofindia.org/product/autobiography-of-a-yogi-audiobook"><img src="https://img.shields.io/badge/audio-BYOM_(free_from_YSS)-yellow.svg" alt="BYOM"></a>
+  <a href="https://yssofindia.org/product/autobiography-of-a-yogi-audiobook"><img src="https://img.shields.io/badge/audio-BYOM_(from_YSS)-yellow.svg" alt="BYOM"></a>
 </p>
 
 ---
@@ -32,7 +32,9 @@
 - **Multi-language** — extensible metadata for Tamil, Hindi, Telugu, and more
 - **Two modes** — single M4B file or tagged individual MP3s
 
-> **BYOM (Bring Your Own Media):** This repo contains **zero audio files**. You download your own free copy from YSS and this tool does the rest.
+> **BYOM (Bring Your Own Media):** This repo contains **zero audio files**. You download your own copy from YSS and this tool does the rest.
+>
+> **Pricing:** Indian-language audiobooks (Tamil, Hindi, Telugu, Bengali, etc.) are **free (₹0)** from YSS. The English version costs **₹50**.
 
 ## Quick Start
 
@@ -40,7 +42,8 @@
 # 1. Clone
 git clone https://github.com/<your-username>/aoy.git && cd aoy
 
-# 2. Download MP3s from YSS (free, ₹0) — see INSTRUCTIONS.md
+# 2. Download MP3s from YSS — see INSTRUCTIONS.md
+#    (Indian languages: free ₹0 | English: ₹50)
 
 # 3. Install ffmpeg
 brew install ffmpeg        # macOS
@@ -56,13 +59,13 @@ See [INSTRUCTIONS.md](INSTRUCTIONS.md) for the full step-by-step guide.
 
 ## Available Languages
 
-| Language | Metadata | Cover Art | YouTube Playlist | Status |
-|----------|:--------:|:---------:|------------------|--------|
-| Tamil    | ✅       | ✅        | [▶ Watch](https://www.youtube.com/watch?v=S6SYLchhyxY&list=PLn10v4yggZ_I9GbqgoPysF6EO5hH3y36q) | **Ready** |
-| Hindi    | —        | —         | — | [Help wanted](#-add-a-new-language) |
-| Telugu   | —        | —         | — | [Help wanted](#-add-a-new-language) |
-| English  | —        | —         | — | [Help wanted](#-add-a-new-language) |
-| Bengali  | —        | —         | — | [Help wanted](#-add-a-new-language) |
+| Language | Metadata | Cover Art | Cost | YouTube Playlist | Status |
+|----------|:--------:|:---------:|:----:|------------------|--------|
+| English  | ✅       | ✅        | ₹50  | — | **Ready** |
+| Tamil    | ✅       | ✅        | Free | [▶ Watch](https://www.youtube.com/watch?v=S6SYLchhyxY&list=PLn10v4yggZ_I9GbqgoPysF6EO5hH3y36q) | **Ready** |
+| Hindi    | —        | —         | Free | — | [Help wanted](#-add-a-new-language) |
+| Telugu   | —        | —         | Free | — | [Help wanted](#-add-a-new-language) |
+| Bengali  | —        | —         | Free | — | [Help wanted](#-add-a-new-language) |
 
 > **Know another language?** [Open an issue](../../issues/new?template=new-language.md) or submit a PR! See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -102,6 +105,8 @@ python3 scripts/augment.py --language tamil --input-dir ~/Downloads/mp3s --outpu
 | [Audiobookshelf](https://www.audiobookshelf.org/) | Self-hosted | ✅ |
 | [VLC](https://www.videolan.org/) | All | ✅ |
 | [Plex](https://www.plex.tv/) | All | ✅ |
+
+> **Recommended: [BookPlayer](https://bookplayer.app/)** — A beautiful, [open-source](https://github.com/TortugaPower/BookPlayer) audiobook player for iOS. Just AirDrop the `.m4b` file from your Mac to your iPhone and it opens directly in BookPlayer — no cables, no iTunes sync needed. It supports chapter navigation, playback speed control, sleep timer, and keeps track of your listening progress across all your books.
 
 ## Requirements
 
