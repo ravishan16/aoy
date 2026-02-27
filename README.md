@@ -1,5 +1,7 @@
 <p align="center">
   <img src="data/tamil/aoy_tamil_cover.png" alt="Autobiography of a Yogi" width="200">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/bookplayer_ss_tamil.png" alt="BookPlayer on iPhone" width="200">
 </p>
 
 <h1 align="center">AOY Audiobook Augmentor</h1>
@@ -107,6 +109,12 @@ python3 scripts/augment.py --language tamil --input-dir ~/Downloads/mp3s --outpu
 | [Plex](https://www.plex.tv/) | All | ✅ |
 
 > **Recommended: [BookPlayer](https://bookplayer.app/)** — A beautiful, [open-source](https://github.com/TortugaPower/BookPlayer) audiobook player for iOS. Just AirDrop the `.m4b` file from your Mac to your iPhone and it opens directly in BookPlayer — no cables, no iTunes sync needed. It supports chapter navigation, playback speed control, sleep timer, and keeps track of your listening progress across all your books.
+
+<p align="center">
+  <img src="screenshots/bookplayer_ss_tamil.png" alt="BookPlayer playing AOY Tamil on iPhone" width="280">
+  <br>
+  <em>AOY Tamil audiobook playing in BookPlayer on iPhone — chapter navigation, cover art & metadata all working</em>
+</p>
 
 ## Requirements
 
